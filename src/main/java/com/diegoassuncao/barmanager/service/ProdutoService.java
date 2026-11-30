@@ -1,13 +1,13 @@
 package com.diegoassuncao.barmanager.service;
 
+import com.diegoassuncao.barmanager.exception.NomeDuplicadoException;
+import com.diegoassuncao.barmanager.exception.ResourceNotFoundException;
+import com.diegoassuncao.barmanager.infrastructure.entity.Produto;
 import com.diegoassuncao.barmanager.infrastructure.entity.Role;
+import com.diegoassuncao.barmanager.infrastructure.repository.ProdutoRepository;
 import com.diegoassuncao.barmanager.web.dto.ProdutoRequestDTO;
 import com.diegoassuncao.barmanager.web.dto.ProdutoResponseDTO;
 import com.diegoassuncao.barmanager.web.dto.ProdutoUpdateRequestDTO;
-import com.diegoassuncao.barmanager.infrastructure.entity.Produto;
-import com.diegoassuncao.barmanager.exception.NomeDuplicadoException;
-import com.diegoassuncao.barmanager.exception.ResourceNotFoundException;
-import com.diegoassuncao.barmanager.infrastructure.repository.ProdutoRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -15,8 +15,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 @Service
