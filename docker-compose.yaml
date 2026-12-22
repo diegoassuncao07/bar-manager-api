@@ -1,0 +1,36 @@
+name: barmanager
+
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: barmanager-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bar_manager
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+    volumes:
+      - barmanager-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d bar_manager"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: barmanager-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/bar_manager
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      JWT_SECRET_BAR: ${JWT_SECRET_BAR:?Defina JWT_SECRET_BAR no arquivo .env}
+    ports:
+      - "8080:8080"
+
+volumes:
+  barmanager-db-data:
